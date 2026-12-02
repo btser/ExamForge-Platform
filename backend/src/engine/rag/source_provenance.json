@@ -1,0 +1,29 @@
+{
+  "source": "academic_exam_digitizer/ai-engine/rag",
+  "sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "search.py": "3f00e09a9bf0c831efcd071acab27a943dd4b85a17fc595c0ff45936f1580293",
+    "batch_search.py": "c1c95574acfa0186feef6dd71d8103a4a097034c3543f9eea2d6bcbc9296ff64",
+    "curriculum.py": "c7f306dcb525786721e8da688df3bfed8fa09f5818111ef8e24cb8d747d19da0",
+    "db.py": "6af4774c0b652963e4b4d4f11f079b1880d85789518b04f4f876d1259aa37d2e",
+    "vectorize.py": "becacf60d62fb1d4908dd5e9e24c610ef9891badd87f377371b77945d6e5bc8e",
+    "build_bm25s.py": "24099c8078211290b68c83d76754d29d8d270468d0c79ba29e3b4a0ede6fe126",
+    "rewrite.py": "c85a2c34ef6697b56d6eb6045fe4101f374a21b3fdef9df179e086991972b73d",
+    "rewrite_modal.py": "80cdbbdb2c2c227030c98df33098c4e2d556b5c513cf60dae4de33ca413f790d",
+    "rerank.py": "3e4445b17c8637ef68a9de22086503eea9afa94447b4acc0a688943875814cd4",
+    "rerank_modal.py": "b993c6050534a61fc8141f25c1547ac2de8736046c4d27da4d623baba3940e19",
+    "rerank_query.py": "9861cd1adf1fc3473546d4323e3e2185b076137213db29f35c427fa9c9c97238"
+  },
+  "source_git_head": "5591e64f9476004e7733070e6d9c9b2cc436b67c",
+  "source_dirty": true,
+  "source_rag_dirty_paths": [
+    "ai-engine/rag/README.md",
+    "ai-engine/rag/build_bm25s.py",
+    "ai-engine/rag/curriculum.py",
+    "ai-engine/rag/db.py",
+    "ai-engine/rag/search.py",
+    "ai-engine/rag/test_curriculum.py",
+    "ai-engine/rag/vectorize.py"
+  ],
+  "hash_basis": "Source working-tree bytes as read for the port, including existing uncommitted source edits"
+}

@@ -1,0 +1,8 @@
+/target/
+node_modules/
+/.runtime/
+__pycache__/
+*.pyc
+
+# Required runtime template; override the repository-wide *.bin ignore rule.
+!/src/main/resources/mathtype-template/oleObject-template.bin

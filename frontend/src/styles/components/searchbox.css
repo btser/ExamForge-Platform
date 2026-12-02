@@ -1,0 +1,52 @@
+/* SearchBox extends the complete Input contract from input.css. */
+
+.ui-searchbox {
+  width: 100%;
+}
+
+.ui-searchbox__icon {
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.ui-searchbox .ui-searchbox__input {
+  appearance: none;
+  font: inherit;
+}
+
+.ui-searchbox__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.ui-searchbox__dismiss {
+  width: var(--input-affix-size);
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.ui-searchbox__dismiss:hover {
+  color: var(--text-primary);
+}
+
+.ui-searchbox__dismiss:focus-visible {
+  border-radius: var(--control-radius-sm);
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.ui-searchbox__dismiss[hidden] {
+  display: inline-flex;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ui-input--disabled .ui-searchbox__dismiss {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}

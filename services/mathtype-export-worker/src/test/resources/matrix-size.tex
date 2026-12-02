@@ -1,0 +1,38 @@
+% Import into ExamForge and export with MathType 7. No feature flag is needed.
+\begin{ex}
+    Kiểm tra hệ trong đề 021:
+    $\left\{\begin{aligned} &p_A=p_0\\ &p_B=p_0+h_B\\ &p_C=p_0-h_C\end{aligned}\right.$.
+    Kiểm tra nhiều cột: $\begin{pmatrix}a_1&b_2\\c_3&d_4\end{pmatrix}+z$.
+    \choice
+    {\True Các cell có cùng cỡ nền}
+    {Đối chứng B}
+    {Đối chứng C}
+    {Đối chứng D}
+    \loigiai{Các chữ p, a, b, c, d phải giữ cỡ nền; chỉ số dưới vẫn nhỏ hơn.}
+\end{ex}
+
+\begin{ex}
+    Kiểm tra cỡ explicit bao ngoài:
+    ${\large\begin{pmatrix}a_1&b_2\\c_3&d_4\end{pmatrix}}+z$.
+    Kiểm tra cỡ riêng trong một cell:
+    $\begin{pmatrix}{\large a_1}&b_2\\c_3&d_4\end{pmatrix}+z$.
+    \choice
+    {\True Cỡ riêng chỉ tác động trong phạm vi được chỉ định}
+    {Đối chứng B}
+    {Đối chứng C}
+    {Đối chứng D}
+    \loigiai{Ma trận thứ nhất giữ cỡ large ở mọi cell. Ma trận thứ hai chỉ cell đầu dùng large.}
+\end{ex}
+
+\begin{ex}
+    Kiểm tra trong chỉ số:
+    $X^{\begin{matrix}a_1&b_2\\c_3&d_4\end{matrix}}+Z$.
+    Kiểm tra ma trận lồng:
+    $\begin{pmatrix}\begin{matrix}a_1\\b_2\end{matrix}&c_3\\d_4&e_5\end{pmatrix}+Z$.
+    \choice
+    {\True Ma trận lồng giữ snapshot riêng và không làm đổi cỡ cell sau}
+    {Đối chứng B}
+    {Đối chứng C}
+    {Đối chứng D}
+    \loigiai{Ma trận trong chỉ số giữ cỡ nhỏ; Z ở ngoài giữ cỡ bình thường.}
+\end{ex}

@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.turbo/
+*-debug.log*
+.pnpm-debug.log*
+
+# Môi trường
+.env
+.env.*
+!.env.example
+password.txt
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.thm
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+# file test LaTeX sinh ra khi compile thử
+test_*.tex
+test_*.pdf
+test_*.txt
+
+# Model weights (tải riêng, KHÔNG đưa vào git)
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+*.weights
+
+# Prototype (HTML to PDF export) (Latency)
+html_pdf_export/
+
+# Build / output
+build/
+dist/
+# Generated formula-render cache and local conversion/probe output
+/data/cache/formula-render/
+/output/
+%OUTDIR%/
+/%OUTDIR%/
+/storage/
+/.runtime/
+Sample/
+/api/data/cache/formula-render/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Bản chuyển đổi thử (chuẩn hóa dữ liệu) — chỉ chạy tại máy
+docs/
+Temp/
+
+# AI
+.codex/
+AGENTS.md
+
+# Test latex
+/test_latex

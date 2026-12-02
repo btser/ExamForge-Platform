@@ -1,0 +1,31 @@
+/* Select extends combobox.css and reuses its listbox/option contract. */
+
+.ui-select__button {
+  width: 100%;
+  align-self: stretch;
+  padding-inline: var(--control-padding-inline-md);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ui-select__button--placeholder {
+  color: var(--text-placeholder);
+}
+
+.ui-combobox--small .ui-select__button {
+  padding-inline: var(--control-padding-inline-sm);
+}
+
+.ui-combobox--large .ui-select__button {
+  padding-inline: var(--control-padding-inline-lg);
+}
+
+.ui-combobox--disabled .ui-select__button {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}

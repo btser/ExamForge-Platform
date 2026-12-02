@@ -1,0 +1,5 @@
+-r production.txt
+
+# Công cụ chỉ dùng khi phát triển/kiểm thử.
+pytest>=8,<9
+ruff>=0.9,<1

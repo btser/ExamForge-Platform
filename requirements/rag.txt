@@ -1,0 +1,10 @@
+# Optional RAG runtime (install before enabling RAG in the API)
+pgvector>=0.3.6
+psycopg[binary]>=3.2
+psycopg_pool>=3.2,<4
+numpy>=1.26
+sentence-transformers>=3.4,<6
+transformers>=4.51,<5
+huggingface-hub>=0.30,<1
+bm25s>=0.3.10
+modal>=1.0

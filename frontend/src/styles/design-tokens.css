@@ -1,0 +1,149 @@
+/*
+ * DESIGN TOKENS
+ */
+
+:root {
+  /* Radius */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-question-card: 15px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Motion */
+  --duration-fast: 100ms;
+  --duration-normal: 160ms;
+  --duration-slow: 400ms;
+  --letter-spacing-wide: 0.04em;
+  --ease-standard: cubic-bezier(0.33, 0, 0.67, 1);
+  --transition-fast: var(--duration-fast) var(--ease-standard);
+  --transition-normal: var(--duration-normal) var(--ease-standard);
+  --transition-slow: var(--duration-slow) var(--ease-standard);
+  /* Alias tương thích cho các component đang gọi tên cũ. */
+  --transition: var(--transition-normal);
+
+  /* Typography */
+  --font-family-ui: "System UI Bundled", "Noto Sans", sans-serif;
+  --font-family-code: Consolas, "Courier New", monospace;
+
+  --font-size-3xs: 0.6875rem;
+  --font-size-2xs: 0.75rem;
+  --font-size-xs: 0.78125rem;
+  --font-size-sm: 0.84375rem;
+  --font-size-md: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.2rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: clamp(1.8rem, 4vw, 3rem);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.4;
+  --line-height-content: 1.7;
+
+  /* Form controls and buttons */
+  --control-height-sm: 24px;
+  --control-height-md: 32px;
+  --control-height-lg: 40px;
+  --control-font-size-sm: 13px;
+  --control-font-size-md: 14px;
+  --control-font-size-lg: 15px;
+  --control-padding-inline-sm: 8px;
+  --control-padding-inline-md: 12px;
+  --control-padding-inline-lg: 16px;
+  --control-min-width-sm: 64px;
+  --control-min-width-md: 96px;
+  --control-min-width-lg: 96px;
+  --control-icon-size: 16px;
+  --control-icon-gap: 6px;
+  --control-affix-size-sm: 16px;
+  --control-affix-size-md: 20px;
+  --control-affix-size-lg: 24px;
+  --control-icon-slot-sm: var(--control-height-sm);
+  --control-icon-slot-md: var(--control-height-md);
+  --control-icon-slot-lg: var(--control-height-lg);
+  --control-icon-edge-space-sm: calc(
+    (var(--control-height-sm) - var(--control-icon-size)) / 2
+  );
+  --control-icon-edge-space-md: calc(
+    (var(--control-height-md) - var(--control-icon-size)) / 2
+  );
+  --control-icon-edge-space-lg: calc(
+    (var(--control-height-lg) - var(--control-icon-size)) / 2
+  );
+  --control-line-height-sm: 16px;
+  --control-line-height-md: 20px;
+  --control-line-height-lg: 22px;
+
+  /* Collection view */
+  --collection-gap: var(--space-3);
+  --collection-card-min-width: 17.5rem;
+  --collection-item-gap: var(--space-2);
+  --collection-item-padding: var(--space-4);
+  --collection-item-radius: var(--radius-lg);
+  --collection-item-bg: var(--bg-surface);
+  --collection-item-border-color: var(--border);
+  --collection-item-hover-border-color: var(--border-strong);
+  --collection-item-shadow: var(--shadow-sm);
+  --collection-item-hover-shadow: var(--shadow-md);
+  --collection-title-size: var(--font-size-base);
+  --collection-title-weight: var(--font-weight-semibold);
+  --collection-title-line-height: var(--line-height-tight);
+  --collection-supporting-size: var(--font-size-sm);
+  --collection-supporting-line-height: var(--line-height-normal);
+  --collection-actions-gap: var(--space-2);
+
+  /* Shared control shape */
+  --control-radius-sm: var(--radius-sm);
+  --control-radius-md: var(--radius-md);
+  --control-radius-lg: var(--radius-lg);
+
+  /* Borders and focus */
+  --border-width: 1px;
+  --control-border-width: var(--border-width);
+  --focus-outline-width: 3px;
+  --focus-outline-offset: 2px;
+  --focus-halo-width: 4px;
+  --focus-transparent-outline-width: 2px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 20px rgba(30, 63, 170, 0.15);
+
+  /* Overlay layers */
+  --layer-modal: 1000;
+  --layer-modal-nested: 1400;
+  --layer-toast: 2000;
+  --layer-editor-dialog: 9998;
+  --layer-image-dialog: 9999;
+  --layer-confirm-dialog: 10000;
+  --layer-popover: 10100;
+}
+
+:root[data-theme="dark"] {
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 20px -3px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 20px rgba(138, 180, 248, 0.2);
+}

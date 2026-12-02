@@ -1,0 +1,30 @@
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.hint {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-2xs);
+  color: var(--text-muted);
+}
+
+.classifyButton {
+  flex-shrink: 0;
+}
+
+.classifyButton:global(.ui-button--primary),
+.classifyButton:global(.ui-button--primary):disabled {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  opacity: 1;
+  min-width: 7rem;
+}
+
+@media (max-width: 480px) {
+  .classifyButton { max-width: 100%; }
+}
