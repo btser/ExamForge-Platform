@@ -96,7 +96,7 @@ def export_contest_zip(contest: dict, questions: List[dict], num_shuffles: int, 
             except Exception as e:
                 import traceback
                 traceback.print_exc()
-                print("HTML to PDF error for original:", e)
+                raise RuntimeError("Không thể xuất PDF đề gốc") from e
 
         if 'word' in formats:
             # Đề gốc: in phần đề trước, rồi mới đến phần đề kèm đáp án + lời giải chi tiết
@@ -245,7 +245,7 @@ def export_contest_zip(contest: dict, questions: List[dict], num_shuffles: int, 
                     zf.write(full_path, "Full shuffled.pdf")
             except Exception as exc:
                 traceback.print_exc()
-                print("Batched native HTML to PDF error for shuffled exams:", exc)
+                raise RuntimeError("Không thể xuất đầy đủ các mã đề PDF") from exc
 
         # Write Answer Key Excel
         if progress_callback:

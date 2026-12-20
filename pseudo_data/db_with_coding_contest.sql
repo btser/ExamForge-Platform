@@ -613,7 +613,7 @@ CREATE TABLE public.student_option_submissions (
     student_choice text,
     option_display_order text,
     is_correct boolean DEFAULT false,
-    earned_point numeric(5,4) DEFAULT 0
+    earned_point numeric(10,4) DEFAULT 0
 );
 
 

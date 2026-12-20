@@ -111,13 +111,25 @@ def list_questions(
     if complexity:
         conditions.append("q.complexity = %s")
         params.append(complexity)
-    if search:
-        if search.isdigit():
-            conditions.append("(q.content ILIKE %s OR q.id = %s OR EXISTS (SELECT 1 FROM questions child WHERE child.parent_id = q.id AND child.content ILIKE %s))")
-            params.extend([f"%{search}%", int(search), f"%{search}%"])
-        else:
-            conditions.append("(q.content ILIKE %s OR EXISTS (SELECT 1 FROM questions child WHERE child.parent_id = q.id AND child.content ILIKE %s))")
-            params.extend([f"%{search}%", f"%{search}%"])
+    if search and search.strip():
+        term = search.strip()
+        # Search visible text and formula values, not JSON field names.
+        pattern = "%" + term.replace("\\", "\\\\").replace("%", r"\%").replace("_", r"\_") + "%"
+        def matches(alias):
+            return f"""({alias}.id::text = %s OR
+                CASE WHEN jsonb_typeof({alias}.content) = 'string'
+                    THEN {alias}.content #>> '{{}}'
+                    ELSE (SELECT string_agg(part.value #>> '{{}}', '')
+                          FROM jsonb_path_query({alias}.content,
+                            'strict $.** ? (@.type() == "object").keyvalue() ? (@.key == "text" || @.key == "tex").value'
+                          ) AS part(value))
+                END ILIKE %s)"""
+        conditions.append(f"""({matches('q')} OR EXISTS (
+            SELECT 1 FROM questions child
+            WHERE child.parent_id = q.id AND child.deleted_at IS NULL
+              AND {matches('child')}
+        ))""")
+        params.extend([term, pattern, term, pattern])
 
     where_clause = " AND ".join(conditions)
     offset = (page - 1) * page_size

@@ -1359,10 +1359,9 @@ def render_shuffled_pdf_batch(codes_data, expected_pages=None, **html_kwargs):
     if not codes_data:
         return {}
 
-    fragments = []
-    base_html = None
-    first_fragment = None
-    fragment_end_marker = "\n<script>\n// Đo"
+    # One document per code: pagination never depends on hidden text
+    # surviving Chromium printing or PDF text extraction.
+    children = {}
     for code, questions in codes_data:
         rendered = render_exam_preview_html(
             questions=questions,
@@ -1375,73 +1374,13 @@ def render_shuffled_pdf_batch(codes_data, expected_pages=None, **html_kwargs):
             linked_image_assets=True,
             **html_kwargs,
         )
-        start = rendered.find('<div class="page">')
-        end = rendered.find(fragment_end_marker, start)
-        if start < 0 or end < 0:
-            raise RuntimeError(f"Không tách được HTML native của mã đề {code}")
-        fragment = rendered[start:end]
-        marker = (
-            f'<span class="combined-code-marker">'
-            f'[[EXAM_CODE_START:{html_module.escape(str(code))}]]</span>'
+        rendered = rendered.replace(
+            "</head>", "<style>@page { @bottom-right { content: none !important; } }</style></head>", 1,
         )
-        wrapped = (
-            f'<section class="combined-exam-section" '
-            f'data-combined-exam-code="{html_module.escape(str(code))}">'
-            f'{marker}{fragment}</section>'
-        )
-        fragments.append(wrapped)
-        if base_html is None:
-            base_html = rendered
-            first_fragment = fragment
-
-    combined_html = base_html.replace(first_fragment, "\n".join(fragments), 1)
-    combined_html = combined_html.replace(
-        "</head>",
-        """<style>
-@page { @bottom-right { content: none !important; } }
-.combined-exam-section { break-before: page; page-break-before: always; }
-.combined-exam-section:first-of-type { break-before: auto; page-break-before: auto; }
-.combined-code-marker {
-  position: absolute; width: 0; height: 0; overflow: visible;
-  white-space: nowrap; color: #fff; font-size: 1px; line-height: 1;
-}
-</style>
-</head>""",
-        1,
-    )
-    batch_pdf = native_html_to_pdf_bytes_sync(combined_html)
-    source = fitz.open(stream=batch_pdf, filetype="pdf")
-    try:
-        starts = []
-        for code, _questions in codes_data:
-            needle = f"[[EXAM_CODE_START:{code}]]"
-            found = [i for i, page in enumerate(source) if page.search_for(needle)]
-            if len(found) != 1:
-                raise RuntimeError(
-                    f"Marker mã {code} xuất hiện trên {len(found)} trang: {found}"
-                )
-            starts.append(found[0])
-        if starts != sorted(starts) or len(set(starts)) != len(starts):
-            raise RuntimeError(f"Ranh giới mã đề không hợp lệ: {starts}")
-
-        children = {}
-        for index, (code, _questions) in enumerate(codes_data):
-            start = starts[index]
-            end = starts[index + 1] - 1 if index + 1 < len(starts) else len(source) - 1
-            child = fitz.open()
-            try:
-                child.insert_pdf(source, from_page=start, to_page=end)
-                data = child.tobytes(garbage=4, deflate=True)
-            finally:
-                child.close()
-            page_count = end - start + 1
-            if expected_pages is not None and page_count != expected_pages:
-                print(
-                    f"Warning: mã {code} native có {page_count} trang, "
-                    f"khác target {expected_pages} trang"
-                )
-            data = _stamp_section_footers(data, page_count, 0, str(code))
-            children[str(code)] = data
-        return children
-    finally:
-        source.close()
+        data = native_html_to_pdf_bytes_sync(rendered)
+        with fitz.open(stream=data, filetype="pdf") as doc:
+            page_count = len(doc)
+        if not page_count:
+            raise RuntimeError(f"Empty PDF for exam {code}")
+        children[str(code)] = _stamp_section_footers(data, page_count, 0, str(code))
+    return children
