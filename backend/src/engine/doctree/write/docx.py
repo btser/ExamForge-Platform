@@ -139,6 +139,20 @@ def _svg_fallback_path(svg_path):
 
     magick = shutil.which("magick")
     if not magick:
+        try:
+            from resvg_py import svg_to_bytes
+        except ImportError:
+            # Windows convert.exe is a filesystem tool, not ImageMagick 6.
+            if os.name == "posix":
+                magick = shutil.which("convert")
+        else:
+            with open(svg_path, encoding="utf-8-sig") as source:
+                # resvg-py defaults to zero dpi, invalid for Poppler's pt units.
+                data = svg_to_bytes(svg_string=source.read(), dpi=96, zoom=300 / 96)
+            with open(png_path, "wb") as target:
+                target.write(data)
+            return png_path
+    if not magick:
         raise RuntimeError(
             f"Không thể chèn SVG vào DOCX vì thiếu ImageMagick: {svg_path}"
         )
