@@ -24,8 +24,14 @@ FONT_SIZE_POINTS = {
 }
 
 
+# Internal alphabetic tokens pass through the scoped TeX reader. The suffix
+# encodes half-points relative to a 12pt body (4 through 16.5pt).
+TABLE_POINTS = {"TableSize" + chr(65+i): 4 + i/2 for i in range(26)}
+SIZE_COMMANDS = {**FONT_SIZE_POINTS, **TABLE_POINTS}
+
+
 def font_size(name: str) -> dict:
-    if name not in FONT_SIZE_POINTS:
+    if name not in SIZE_COMMANDS:
         raise ValueError(f"Khai báo cỡ chữ chưa hỗ trợ: {name!r}")
     return {"name": name, "profile": FONT_SIZE_PROFILE}
 
@@ -37,9 +43,9 @@ def font_size_points(value) -> float:
     if value["profile"] != FONT_SIZE_PROFILE:
         raise ValueError("Hồ sơ cỡ chữ chưa được hỗ trợ")
     name = value["name"]
-    if not isinstance(name, str) or name not in FONT_SIZE_POINTS:
+    if not isinstance(name, str) or name not in SIZE_COMMANDS:
         raise ValueError("Tên cỡ chữ chưa được hỗ trợ")
-    return FONT_SIZE_POINTS[name]
+    return SIZE_COMMANDS[name]
 
 
 def docx_font_size_points(points: float) -> float:

@@ -42,11 +42,70 @@ def read_source(file_path):
     raise ValueError("Không đọc được file .tex — encoding không hỗ trợ")
 
 
+_SIZE_TOKEN = re.compile(
+    r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}"
+    r"|(?P<table>\\(?:begin|end)\{(?:tabular|table)\})"
+    r"|(?P<size>\\(?:fontsize|relsize|larger|smaller)\b)"
+    r"|\\.", re.S)
+_ARG = r"\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}"
+_SIZE_ARGS = re.compile(_ARG + _ARG + r"(?:\s*\\selectfont\b[ \t]*)?")
+_TABLE_NEXT = re.compile(r"\s*\\begin\{(?:tabular|table)\}")
+
+
+def normalize_sizes(block, base):
+    """Normalize explicit sizes before parsing. Keep all drawing code opaque."""
+    from .font_sizes import TABLE_POINTS
+
+    warnings = []
+    depth = pos = 0
+    wrapped = set()
+    parts = []
+    for token in _SIZE_TOKEN.finditer(block):
+        if token.start() < pos:
+            continue
+        if token['table']:
+            depth += 1 if token[0].startswith(r"\begin") else -1
+            if token[0].startswith(r"\end") and depth in wrapped:
+                parts.append(block[pos:token.end()] + "}")
+                pos = token.end()
+                wrapped.remove(depth)
+        if not token['size']:
+            continue
+        parts.append(block[pos:token.start()])
+        pos = token.end()
+        if token[0] == r"\fontsize":
+            args = _SIZE_ARGS.match(block, pos)
+            if args:
+                pos = args.end()
+                number = re.fullmatch(r"\s*(\d{1,4}(?:\.\d+)?)\s*(?:pt)?\s*", args[1])
+                if number and float(number[1]) > 0:
+                    before_table = _TABLE_NEXT.match(block, pos)
+                    if depth <= 0 and not before_table:
+                        continue
+                    points = float(number[1]) * 12 / base
+                    if 4 <= points <= 16.5:
+                        name = min(TABLE_POINTS, key=lambda k: abs(TABLE_POINTS[k] - points))
+                        if before_table:
+                            parts.append("{")
+                            wrapped.add(depth)
+                        parts.append("\\" + name + " ")
+                        if abs(TABLE_POINTS[name] - points) > 0.001:
+                            warnings.append(f"Cỡ chữ bảng được làm tròn thành {TABLE_POINTS[name]:g}pt.")
+                        continue
+        else:
+            arg = re.compile(_ARG if token[0] == r"\relsize" else r"\s*\[[^\]]*\]").match(block, pos)
+            if arg:
+                pos = arg.end()
+        warnings.append(f"Không hỗ trợ {token[0]} ở vị trí này, dùng cỡ chữ mặc định. Hãy kiểm tra bố cục.")
+    return "".join(parts) + block[pos:], list(dict.fromkeys(warnings))
+
+
 def clean_source(content):
     """Bỏ preamble và chú thích, giữ nguyên phần trong tikzpicture."""
     from .font_sizes import validate_source_font_profile
     from .read.tex_spacing import reject_external_spacing
-    validate_source_font_profile(content)
+    # Explicit sizes are handled per question. Keep class and named-size checks.
+    validate_source_font_profile(re.sub(r"\\(?:fontsize|relsize|larger|smaller)\b", "", content))
     reject_external_spacing(content)
     doc = re.search(r"\\begin\{document\}(.*?)(?:\\end\{document\}|$)", content, re.S)
     if doc:
@@ -258,12 +317,22 @@ def import_tex(file_path, teacher_id, subject, grade, chapter, lesson,
     ctx = {"teacher_id": teacher_id, "subject": subject, "grade": grade_int,
            "chapter": chapter, "lesson": lesson, "complexity": int(complexity)}
 
-    content = clean_source(read_source(file_path))
+    source = read_source(file_path)
+    options = re.search(r"\\documentclass\s*\[([^\]]*)\]", source)
+    size = re.search(r"\b(10|11|12)pt\b", options[1]) if options else None
+    base = int(size[1]) if size else 12
+    content = clean_source(source)
     blocks = RE_EX.findall(content)
+
+    def parse(block):
+        normalized, warnings = normalize_sizes(block, base)
+        records = import_block(normalized, ctx, file_path, target_img_dir)
+        if warnings and records:
+            records[0].setdefault("warnings", []).extend(warnings)
+        return records
 
     out = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-        for records in pool.map(
-                lambda b: import_block(b, ctx, file_path, target_img_dir), blocks):
+        for records in pool.map(parse, blocks):
             out.extend(records)
     return out

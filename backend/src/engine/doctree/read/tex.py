@@ -11,7 +11,7 @@ import re
 from ..figures import FigureStore
 from ..schema import valid_tex_dimension
 from .tex_presentation import PresentationSyntaxError, UnsupportedPresentation, read_minipage_spec
-from ..font_sizes import FONT_SIZE_POINTS, font_size, validate_source_font_profile
+from ..font_sizes import SIZE_COMMANDS, font_size, validate_source_font_profile
 from .tex_font_sizes import FONT_MARKER_RE, FontScopeError, annotate_font_sizes
 from .tex_spacing import annotate_spacing, column_separators, TABLE_MARKER_RE, GAP_MARKER_RE, reject_external_spacing, reject_question_spacing
 from ..spacing import length_spec
@@ -45,7 +45,7 @@ KNOWN = {
     "table", "multicols", "columnbreak",
     "minipage", "textwidth", "hfill", "dots", "footnotesize", "setlength", "tabcolsep",
 }
-KNOWN.update(FONT_SIZE_POINTS)
+KNOWN.update(SIZE_COMMANDS)
 
 
 def unknown_commands(text):
@@ -817,6 +817,11 @@ def _split_top_level_envs(text):
 
 
 def _parse_text_blocks(body, math, holes):
+    # Only unwrap figure-only lines. Math and TikZ are already opaque here.
+    fig = r"\x00FIG\d+\x00"
+    row = fig + rf"(?:\s*\\hfill?\b\s*{fig})+"
+    body = re.sub(rf"\\centerline\s*\{{\s*({row}|{fig})\s*\}}", r"\n\n\1\n\n", body)
+    body = re.sub(row, lambda m: "\n\n" + r"\hfil ".join(re.findall(fig, m[0])) + "\n\n", body)
     if re.search(r"\\captionsetup\b", body):
         raise BadSource("captionsetup chỉ hỗ trợ ngay trước captionof* của bảng trong minipage")
     if re.search(r"\\captionof\b", body):
@@ -841,6 +846,12 @@ def _parse_text_blocks(body, math, holes):
     for para in re.split(r"\n[ \t]*\n", body):
         para = para.strip()
         if not para:
+            continue
+        if re.fullmatch(row, para):
+            content.append({"type": "paragraph", "align": "center", "content": [
+                {"type": "image_inline", "figure_id": holes[key]}
+                for key in re.findall(fig, para)
+            ]})
             continue
         if re.fullmatch(r"(\x00FIG\d+\x00\s*)+", para):
             for k in re.findall(r"\x00FIG\d+\x00", para):

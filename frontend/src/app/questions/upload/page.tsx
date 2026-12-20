@@ -465,6 +465,17 @@ export default function UploadPage() {
           description="Hỗ trợ: .tex, .txt, .zip, .docx đã được chuẩn hóa"
         />
 
+        {preview.map((item, index) => {
+          const messages = (item as { warnings?: string[] }).warnings;
+          return messages?.length ? (
+            <MessageBar key={index} className="ui-message-bar--section" intent="warning"
+              onDismiss={() => setPreview(items => items.map((row, i) =>
+                i === index ? { ...row, warnings: [] } : row
+              ))}>
+              Câu {index + 1} — {messages.join(" ")}
+            </MessageBar>
+          ) : null;
+        })}
         {error && (
           <MessageBar className="ui-message-bar--section" intent="error" onDismiss={() => setError("")}>
             {error}

@@ -22,6 +22,7 @@ def tikz_to_svg(tikz_code, output_path):
 \setmathrm{CambriaMath.ttf}[Path=__MATH_FONT_PATH__]
 \setmathfont{XITSMath-Regular.otf}[Path=__MATH_FONT_PATH__,range={cal,bfcal}]
 \usepackage{tikz,tikz-3dplot,tkz-tab}
+\usetikzlibrary{svg.path}
 \usetikzlibrary{arrows,calc,intersections,patterns,angles,shapes.geometric,arrows.meta,shapes.symbols,quotes,decorations.markings,decorations.pathmorphing}
 \usepackage{graphicx}
 \usepackage{fontawesome5}

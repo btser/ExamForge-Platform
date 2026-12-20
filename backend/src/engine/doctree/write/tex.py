@@ -21,7 +21,9 @@ from ..read.tex_presentation import UnsupportedPresentation
 def _sized_tex(node, body):
     if 'font_size' not in node:
         return body
-    font_size_points(node['font_size'])
+    points = font_size_points(node['font_size'])
+    if node['font_size']['name'].startswith('TableSize'):
+        return rf"{{\fontsize{{{points:g}pt}}{{{points*1.2:g}pt}}\selectfont {body}}}"
     return '{\\' + node['font_size']['name'] + ' ' + body + '}'
 
 STEP = "    "          # 4 dấu cách một mức, không dùng ký tự tab

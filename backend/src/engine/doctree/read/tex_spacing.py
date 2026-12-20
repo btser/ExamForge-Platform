@@ -4,7 +4,7 @@ from __future__ import annotations
 import copy
 import re
 
-from ..font_sizes import FONT_SIZE_POINTS, font_size
+from ..font_sizes import SIZE_COMMANDS, font_size
 from ..spacing import length_spec
 from .tex_presentation import _balanced_argument, read_minipage_spec, UnsupportedPresentation
 
@@ -82,7 +82,7 @@ def annotate_spacing(text, annotations, read_group):
         match = _COMMAND.match(text, i)
         token, end = match.group(), match.end()
         name = token[1:]
-        if name in FONT_SIZE_POINTS:
+        if name in SIZE_COMMANDS:
             current_size = font_size(name)
         elif token == r"\tabcolsep":
             raise UnsupportedPresentation("gán tabcolsep trực tiếp chưa hỗ trợ; dùng setlength với độ dài tường minh")

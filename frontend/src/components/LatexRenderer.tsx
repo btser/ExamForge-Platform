@@ -165,15 +165,12 @@ function wirePreviewImageZoom(
     });
     input.addEventListener("blur", () => apply(parseInt(input.value, 10) || (localOnly ? 100 : 1)));
 
-    if (inline) {
-      const wrapper = document.createElement("span");
-      wrapper.className = "lr-preview-inline-image";
-      img.parentNode?.insertBefore(wrapper, img);
-      wrapper.appendChild(img);
-      wrapper.appendChild(controls);
-    } else {
-      img.parentNode?.insertBefore(controls, img);
-    }
+    const wrapper = document.createElement("span");
+    wrapper.className = "lr-preview-inline-image";
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute("aria-label", "Chỉnh kích thước hình");
+    img.parentNode?.insertBefore(wrapper, img);
+    wrapper.append(img, controls);
   });
 }
 
@@ -199,9 +196,9 @@ function immersedFigureHtml(figureId: number | string, images: ReturnType<typeof
   // render làm mốc 100% — nhờ vậy cụm zoom tự nhận đúng cỡ đã phóng làm gốc,
   // không cần sửa gì thêm ở wireLocalZoom.
   const scaleAttr = !widthPx && row.img_type === "tikz" ? ` data-native-scale="1.5"` : "";
-  return `<span class="lr-side-fig" data-base-px="${widthPx ?? ""}">
-    ${zoomCluster}
+  return `<span class="lr-side-fig" tabindex="0" data-base-px="${widthPx ?? ""}">
     <img src="${imgSrc}" alt="Hình vẽ" data-img-key="${imgSrc}"${scaleAttr} style="${sizeCss} display:block; border-radius: var(--radius-none); border: var(--border-width) solid var(--border); object-fit: contain; background-color: var(--bg-surface);"/>
+    ${zoomCluster}
   </span>`;
 }
 

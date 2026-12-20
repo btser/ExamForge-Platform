@@ -45,6 +45,19 @@ def nested_tables(value):
 
 
 class TexPresentationTests(unittest.TestCase):
+    def test_centered_figure_and_spaced_figure_row(self):
+        from doctree.read.tex import read_field
+
+        fig = r"\begin{tikzpicture}\draw (0,0)--(1,1);\end{tikzpicture}"
+        tree, _ = read_field("Before\n\\centerline{\n" + fig + "\n}\nAfter")
+        self.assertEqual([n["type"] for n in tree["content"]], ["paragraph", "image", "paragraph"])
+        self.assertEqual(tree["content"][2]["content"][0]["text"], "After")
+        for sep in ("\\hfil\n", "\\hfill\n"):
+            tree, _ = read_field("Text\n\\begin{center}\n" + sep.join([fig]*4) + "\n\\end{center}")
+            row = tree["content"][-1]
+            self.assertEqual(row["align"], "center")
+            self.assertEqual([n["type"] for n in row["content"]], ["image_inline"] * 4)
+
     def test_hfill_groups_adjacent_minipages_but_caption_text_stays_between_groups(self):
         source = (
             r"\begin{minipage}[t]{.3\textwidth}\centering Left caption"

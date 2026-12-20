@@ -19,7 +19,7 @@ from doctree.font_sizes import (
     mathtype_sized_tex,
     validate_source_font_profile,
 )
-from doctree.importer import _normalize_import_text
+from doctree.importer import _normalize_import_text, normalize_sizes, import_tex
 from doctree.read.tex import BadSource, read_field
 from doctree.schema import validate
 from doctree.write.docx import add_blocks
@@ -60,6 +60,41 @@ def _math(tex="x", size=None):
 
 
 class FontSizePresentationTests(unittest.TestCase):
+    def test_upload_sizes_are_local_to_the_question(self):
+        source = r"""\documentclass[12pt]{article}
+        \begin{document}
+        \centerline{\fontsize{12}{0}\textbf{Title}}
+        \begin{ex}{\fontsize{14}{16}\selectfont First $x$.}\end{ex}
+        \begin{ex}\fontsize{\custom}{12}\selectfont Second.\end{ex}
+        \begin{ex}Third.\end{ex}
+        \end{document}"""
+        with patch("doctree.importer.read_source", return_value=source):
+            rows = import_tex("sample.tex", 1, "Toán", 12, None, None, 1, ".")
+        self.assertEqual(len(rows), 3)
+        self.assertIn("fontsize", str(rows[1]["warnings"]))
+        self.assertNotIn("fontsize", str(rows[0]))
+        self.assertNotIn("fontsize", str(rows[2]))
+
+    def test_table_scale_and_drawing_source(self):
+        drawing = r"\begin{tikzpicture}\node[font=\fontsize{8}{10}\selectfont]{X};\end{tikzpicture}"
+        self.assertEqual(normalize_sizes(drawing, 12), (drawing, []))
+        for base, size in [(12, "9"), (10, "7.5")]:
+            source = (rf"\fontsize{{{size}pt}}{{11pt}}\selectfont"
+                      r"\begin{tabular}{c}A\end{tabular} After")
+            normalized, warnings = normalize_sizes(source, base)
+            self.assertFalse(warnings)
+            doc, _ = read_field(normalized)
+            table, after = doc["content"]
+            cell = table["rows"][0][0]["content"][0]
+            self.assertEqual(font_size_points(cell["font_size"]), 9)
+            self.assertNotIn("font_size", after["content"][0])
+            self.assertIn("font-size:9pt", block_html(doc["content"], figures={}))
+            self.assertIn(r"\fontsize{9pt}", block_tex(doc["content"], figures={}))
+            word = Document()
+            add_blocks(word, doc["content"], figures={})
+            runs = word.tables[0].cell(0, 0).paragraphs[0].runs
+            self.assertEqual(next(r for r in runs if r.text == "A").font.size.pt, 9)
+
     def test_named_profile_is_explicit_and_rejects_unknown_or_malformed_sizes(self):
         self.assertEqual(font_size("footnotesize"), {
             "name": "footnotesize", "profile": "examforge-article12-v1",

@@ -11,7 +11,11 @@ export type Mark =
   | "superscript";
 
 export const FONT_SIZE_PROFILE = "examforge-article12-v1" as const;
-export const FONT_SIZE_POINTS = { tiny: 6, scriptsize: 8, footnotesize: 10, small: 11,
+// TableSizeA..Z represent half-point steps on the 12pt export template.
+const tableSizes = Object.fromEntries(Array.from({ length: 26 }, (_, i) =>
+  ["TableSize" + String.fromCharCode(65 + i), 4 + i / 2]
+)) as Record<`TableSize${string}`, number>;
+export const FONT_SIZE_POINTS = { ...tableSizes, tiny: 6, scriptsize: 8, footnotesize: 10, small: 11,
   normalsize: 12, large: 14.4, Large: 17.28, LARGE: 20.74, huge: 24.88, Huge: 24.88 } as const;
 export type FontSizeMetadata = { name: keyof typeof FONT_SIZE_POINTS; profile: typeof FONT_SIZE_PROFILE };
 
@@ -566,6 +570,9 @@ function blockHtml(
 ): string {
   return (nodes || [])
     .map((n) => {
+      if (n.type === "paragraph" && n.align === "center" && n.content.length > 1 &&
+          n.content.every(item => item.type === "image_inline"))
+        return `<p class="doc-image-row">${inlineHtml(n.content, images, mathFmt)}</p>`;
       if (n.type === "paragraph")
         return `<p${n.align && n.align !== "left" ? ` style="text-align:${n.align}"` : ""}>${inlineHtml(n.content, images, mathFmt)}</p>`;
       if (n.type === "math_block")

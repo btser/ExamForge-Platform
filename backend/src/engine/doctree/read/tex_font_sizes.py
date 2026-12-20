@@ -7,7 +7,7 @@ dimensions or arbitrary macros are evaluated here.
 from __future__ import annotations
 import re
 
-from ..font_sizes import FONT_SIZE_POINTS, font_size
+from ..font_sizes import SIZE_COMMANDS, font_size
 from .tex_presentation import _balanced_argument, read_minipage_spec
 
 
@@ -21,7 +21,7 @@ _PLACEHOLDER = re.compile(r"\x00(?:M\d+|FIG[^\x00]+|TS\d+|SG\d+)\x00")
 
 
 def annotate_font_sizes(text, maths, read_group, initial_size=None):
-    if initial_size is None and not any(m.group(0)[1:] in FONT_SIZE_POINTS for m in _COMMAND.finditer(text)):
+    if initial_size is None and not any(m.group(0)[1:] in SIZE_COMMANDS for m in _COMMAND.finditer(text)):
         return text
     out, groups, environments = [], [], []
     current, i = initial_size, 0
@@ -35,7 +35,7 @@ def annotate_font_sizes(text, maths, read_group, initial_size=None):
             start += 1
         if start < len(text) and text[start] == "[":
             raw, stop = _balanced_argument(text, start, "[", "]")
-            if any(m.group(0)[1:] in FONT_SIZE_POINTS for m in _COMMAND.finditer(raw)):
+            if any(m.group(0)[1:] in SIZE_COMMANDS for m in _COMMAND.finditer(raw)):
                 raise FontScopeError("cỡ chữ trong tùy chọn cấu trúc chưa hỗ trợ")
             return stop
         return end
@@ -55,7 +55,7 @@ def annotate_font_sizes(text, maths, read_group, initial_size=None):
             match = _COMMAND.match(text, i)
             token, end = match.group(0), match.end()
             name = token[1:]
-            if name in FONT_SIZE_POINTS:
+            if name in SIZE_COMMANDS:
                 current = name
                 while end < len(text) and text[end] in " \t":
                     end += 1
@@ -130,7 +130,7 @@ def annotate_font_sizes(text, maths, read_group, initial_size=None):
                     if probe < len(text) and text[probe] in '[{':
                         opening = text[probe]
                         raw, probe = _balanced_argument(text, probe, opening, ']' if opening == '[' else '}')
-                        if any(m.group(0)[1:] in FONT_SIZE_POINTS for m in _COMMAND.finditer(raw)):
+                        if any(m.group(0)[1:] in SIZE_COMMANDS for m in _COMMAND.finditer(raw)):
                             raise FontScopeError(f"cỡ chữ trong đối số lệnh chưa hỗ trợ: {token}")
                     else:
                         break
