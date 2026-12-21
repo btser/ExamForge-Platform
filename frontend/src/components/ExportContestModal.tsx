@@ -37,13 +37,9 @@ function errorMessage(error: unknown, fallback: string): string {
 const PREVIEW_FONT_ORIGIN = "https://exam-fonts.local";
 
 function resolvePreviewFontUrls(html: string): string {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "/api";
-  const absoluteApiUrl = new URL(apiUrl, window.location.origin)
-    .toString()
-    .replace(/\/$/, "");
   return html.replaceAll(
     `${PREVIEW_FONT_ORIGIN}/`,
-    `${absoluteApiUrl}/static/pdf-fonts/`,
+    `${window.location.origin}/fonts/pdf/`,
   );
 }
 

@@ -1,6 +1,6 @@
 @font-face {
   font-family: "System UI Bundled";
-  src: url("/api/static/fonts/web/ui/NotoSans-Regular.ttf") format("truetype");
+  src: url("/fonts/ui/NotoSans-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "System UI Bundled";
-  src: url("/api/static/fonts/web/ui/NotoSans-Medium.ttf") format("truetype");
+  src: url("/fonts/ui/NotoSans-Medium.ttf") format("truetype");
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "System UI Bundled";
-  src: url("/api/static/fonts/web/ui/NotoSans-SemiBold.ttf") format("truetype");
+  src: url("/fonts/ui/NotoSans-SemiBold.ttf") format("truetype");
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "System UI Bundled";
-  src: url("/api/static/fonts/web/ui/NotoSans-Bold.ttf") format("truetype");
+  src: url("/fonts/ui/NotoSans-Bold.ttf") format("truetype");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: "System UI Bundled";
-  src: url("/api/static/fonts/web/ui/NotoSans-ExtraBold.ttf") format("truetype");
+  src: url("/fonts/ui/NotoSans-ExtraBold.ttf") format("truetype");
   font-style: normal;
   font-weight: 800;
   font-display: swap;
@@ -47,7 +47,7 @@
    Hán tự) nên KHÔNG trùng dải với nhau. */
 @font-face {
   font-family: "System UI Bundled";
-  src: url("/api/static/fonts/web/ui/NotoSansJP-Regular.ttf") format("truetype");
+  src: url("/fonts/ui/NotoSansJP-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -56,7 +56,7 @@
 }
 @font-face {
   font-family: "System UI Bundled";
-  src: url("/api/static/fonts/web/ui/NotoSansJP-Bold.ttf") format("truetype");
+  src: url("/fonts/ui/NotoSansJP-Bold.ttf") format("truetype");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -65,7 +65,7 @@
 }
 @font-face {
   font-family: "System UI Bundled";
-  src: url("/api/static/fonts/web/ui/NotoSansKR-Regular.ttf") format("truetype");
+  src: url("/fonts/ui/NotoSansKR-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -73,7 +73,7 @@
 }
 @font-face {
   font-family: "System UI Bundled";
-  src: url("/api/static/fonts/web/ui/NotoSansKR-Bold.ttf") format("truetype");
+  src: url("/fonts/ui/NotoSansKR-Bold.ttf") format("truetype");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
