@@ -2,8 +2,6 @@
 
 ExamForge là ứng dụng web quản lý ngân hàng câu hỏi và tổ chức thi trực tuyến,
 được phát triển tiếp từ đồ án [question-dataset](https://github.com/PhungMinhPhuc/question-dataset).
-Bản nền của Nhóm 03 dùng commit `5715d94b33bcc9e819010b3d1a1cd8770df9d6dd`
-trên nhánh `rag/merge`. Root của dự án là `examforge-platform/`.
 
 Phân công 5 thành viên, lịch push 14 ngày và bộ tài liệu học phần nằm tại
 [tài liệu Nhóm 03](report/group-03/README.md).
